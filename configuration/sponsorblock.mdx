@@ -1,0 +1,80 @@
+---
+title: "SponsorBlock"
+description: "Automatically skip sponsored segments and other interruptions using SponsorBlock."
+---
+
+[SponsorBlock](https://sponsor.ajay.app) is a crowdsourced database of time-stamped video segments. Volunteers mark segments such as sponsored content, intros, or interaction reminders, and Yattee can automatically skip them during playback.
+
+## Enabling SponsorBlock
+
+SponsorBlock is active as long as a valid API instance URL is configured. The default instance is `https://sponsor.ajay.app`.
+
+To enable or change the instance:
+
+<Steps>
+  <Step title="Open SponsorBlock settings">
+    Go to **Settings → SponsorBlock**.
+  </Step>
+  <Step title="Set the API URL">
+    Enter a SponsorBlock-compatible API URL in the **SponsorBlock API Instance** field. Clear the field to disable SponsorBlock entirely.
+  </Step>
+</Steps>
+
+<Tip>
+You can self-host a SponsorBlock-compatible API server and enter its URL here for additional privacy.
+</Tip>
+
+## Playback options
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| **Categories in timeline** | Highlights skipped segment categories as colored markers on the progress bar | On |
+| **Post-skip notice** | Shows a brief notice after a segment is skipped | On |
+| **Adjusted total time** | Displays the video duration with skipped segments removed from the total | Off |
+
+## Segment categories
+
+All categories are enabled by default. You can toggle each one individually. Only enabled categories are sent to the SponsorBlock API and considered for skipping.
+
+<AccordionGroup>
+  <Accordion title="Sponsor">
+    Part of a video promoting a product or service not directly related to the creator. The creator receives payment or compensation in the form of money or free products.
+  </Accordion>
+  <Accordion title="Unpaid/Self Promotion (selfpromo)">
+    Promotion where the creator receives no payment. This includes charity drives or free shout-outs, as well as promotion of products or services directly related to the creator themselves (e.g., merchandise or monetized platforms).
+  </Accordion>
+  <Accordion title="Interaction Reminder (interaction)">
+    Explicit reminders to like, subscribe, or interact with the creator on any paid or free platform — for example, asking viewers to click on another video.
+  </Accordion>
+  <Accordion title="Intermission/Intro Animation (intro)">
+    Segments typically found at the start of a video that include an animation, still frame, or clip that also appears in other videos by the same creator.
+  </Accordion>
+  <Accordion title="Endcards/Credits (outro)">
+    Typically near or at the end of the video when credits appear and/or endcards are shown.
+  </Accordion>
+  <Accordion title="Preview/Recap/Hook (preview)">
+    A collection of clips that show what is coming up in this video or other videos in a series, where all information is repeated later in the video.
+  </Accordion>
+  <Accordion title="Filler Tangent/Jokes (filler)">
+    Tangential scenes added only for filler or humor that are not required to understand the main content of the video.
+  </Accordion>
+  <Accordion title="Music: Non-Music Section (music_offtopic)">
+    For music videos: segments that contain non-music content, such as talking or behind-the-scenes footage.
+  </Accordion>
+</AccordionGroup>
+
+## Per-category color customization (iOS)
+
+On iOS, each category can be assigned a custom color that appears on the progress bar timeline. Open **Settings → SponsorBlock** and use the color picker next to each category name.
+
+To reset all colors to their defaults, tap **Restore Default Colors…** at the bottom of the settings screen.
+
+<Note>
+Color customization is available on iOS only. On macOS and tvOS, the default colors defined by SponsorBlock are used.
+</Note>
+
+## How segment skipping works
+
+When a video starts playing, Yattee queries the configured SponsorBlock API with the video ID and the list of enabled categories. The API returns a list of time-stamped segments. As playback reaches the start time of a segment, Yattee jumps to the end time automatically.
+
+If **Post-skip notice** is on, a small overlay briefly identifies the category that was just skipped (e.g., "sponsor" or "self-promotion"). If **Categories in timeline** is on, the segments are drawn as colored bands on the seek bar so you can see them before reaching them.

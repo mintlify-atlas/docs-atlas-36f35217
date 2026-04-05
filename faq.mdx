@@ -1,0 +1,78 @@
+---
+title: "FAQ"
+description: "Frequently asked questions about Yattee."
+---
+
+<AccordionGroup>
+  <Accordion title="What is Yattee?">
+    Yattee is a free, open-source video player for iPhone, iPad, Apple TV, and Mac. It plays videos from YouTube-compatible sources — Invidious, Piped, and PeerTube — without sending your activity to Google. It is licensed under AGPL v3.
+  </Accordion>
+
+  <Accordion title="Does Yattee require a Google account?">
+    No. You can browse and watch videos completely anonymously. If you want synced subscriptions and playlists, you can log in to an Invidious or Piped account instead of a Google account.
+  </Accordion>
+
+  <Accordion title="Why do I need to add an instance?">
+    Yattee does not connect directly to YouTube. It routes requests through open-source backend servers (instances) that act as privacy-preserving proxies. You need at least one instance configured to fetch video data and streams. You can pick a public instance from the built-in directory or add your own.
+  </Accordion>
+
+  <Accordion title="Which backend should I use — Invidious, Piped, or PeerTube?">
+    - **Invidious** — Best if you want account-based subscriptions and the most YouTube-compatible feature set.
+    - **Piped** — Generally faster for anonymous browsing; uses a distributed CDN for streams.
+    - **PeerTube** — Use this to browse PeerTube's decentralized video hosting network, not YouTube content.
+
+    You can add multiple backends and switch between them at any time.
+  </Accordion>
+
+  <Accordion title="Can I use Yattee with my existing YouTube subscriptions?">
+    Not directly. Yattee cannot import your Google account subscriptions. However, if you create an account on an Invidious or Piped instance and import your subscriptions there (both support OPML import), Yattee will show your full feed when logged in to that account.
+  </Accordion>
+
+  <Accordion title="Why are some videos unavailable or loading slowly?">
+    Public instances are shared community resources and may have rate limits or geographic restrictions. If a video fails to load, try switching to a different instance in **Settings → Locations**, or add a faster or less-loaded instance.
+  </Accordion>
+
+  <Accordion title="Does Yattee store my watch history?">
+    Yes — watch history is stored locally on your device. Nothing is sent to Yattee's developers or any third party. You can clear history at any time in **Settings → History → Clear History**, and configure how history is saved.
+  </Accordion>
+
+  <Accordion title="How do I get 4K playback?">
+    Create a quality profile with the **MPV** backend and **4K 60fps** resolution in **Settings → Quality**, and assign it as your default profile. The AVPlayer backend is limited to 720p streams; MPV is required for 1080p and 4K.
+  </Accordion>
+
+  <Accordion title="What is the difference between MPV and AVPlayer?">
+    - **MPV** — A powerful open-source media player engine. Supports all resolutions up to 4K 60fps, hardware decoding, and fine-grained cache controls. Recommended for most users.
+    - **AVPlayer** — Apple's built-in media framework. Limited to HLS and stream formats up to 720p, but integrates tightly with the system (AirPlay, system media controls).
+
+    You choose the backend per quality profile in **Settings → Quality**.
+  </Accordion>
+
+  <Accordion title="How do I enable captions?">
+    In the player, tap the **CC** button in the controls overlay to toggle captions. To set a default language, go to **Settings → Player → Captions** and choose your preferred and fallback languages. You can also enable **Auto-show captions** to always show them when available.
+  </Accordion>
+
+  <Accordion title="Why is SponsorBlock not working?">
+    - Make sure SponsorBlock is enabled in **Settings → SponsorBlock**.
+    - Check that the segment categories you want to skip are enabled.
+    - The SponsorBlock API requires an internet connection to `sponsor.ajay.app` (or your custom instance).
+    - SponsorBlock only has data for videos that community members have submitted — not every video is covered.
+  </Accordion>
+
+  <Accordion title="Is Yattee available on the App Store?">
+    Yattee is currently distributed outside the App Store. You can install it via **AltStore** (sideloading) or **TestFlight** (beta). See the [Installation](/installation) page for current options.
+  </Accordion>
+
+  <Accordion title="How do I export or import my settings?">
+    Go to **Settings → Import/Export**. Tap **Export** to save a `.yatteeconf` file containing all your instances, accounts, quality profiles, and preferences. To restore on another device, share the file to Yattee and tap **Import**.
+  </Accordion>
+
+  <Accordion title="How do I clear my watch history?">
+    Go to **Settings → History** and tap **Clear History** at the bottom. You can also remove individual videos from the history list by swiping left on them.
+  </Accordion>
+
+  <Accordion title="How do I report a bug or request a feature?">
+    - **GitHub Issues** — [github.com/yattee/yattee/issues](https://github.com/yattee/yattee/issues)
+    - **Discord** — [yattee.stream/discord](https://yattee.stream/discord)
+    - **Matrix** — [#yattee:matrix.org](https://matrix.to/#/#yattee:matrix.org)
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,83 @@
+---
+title: "Open in Yattee"
+description: "Send videos from Safari and other apps directly to Yattee using the share extension or URL scheme."
+---
+
+Yattee includes a share extension and a custom URL scheme so you can open videos from Safari, YouTube's website, or any app that supports sharing URLs.
+
+## Share extension
+
+The **Open in Yattee** share extension appears in the iOS and macOS share sheet whenever you share a supported URL.
+
+<Tabs>
+  <Tab title="iOS / iPadOS">
+    <Steps>
+      <Step title="Open a video in Safari">
+        Navigate to a YouTube, Invidious, or Piped video page in Safari.
+      </Step>
+      <Step title="Tap the Share button">
+        Tap the share icon in the Safari toolbar.
+      </Step>
+      <Step title="Select Open in Yattee">
+        Scroll through the share sheet and tap **Open in Yattee**. The video opens immediately in the Yattee player.
+      </Step>
+    </Steps>
+    <Note>
+      If **Open in Yattee** does not appear, scroll right in the share sheet and tap **More** to enable it.
+    </Note>
+  </Tab>
+  <Tab title="macOS">
+    <Steps>
+      <Step title="Open a video in Safari">
+        Navigate to a supported video page.
+      </Step>
+      <Step title="Open the Share menu">
+        Go to **File → Share** in the menu bar, or right-click the address bar and choose **Share**.
+      </Step>
+      <Step title="Select Open in Yattee">
+        Click **Open in Yattee** from the share menu.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## URL scheme
+
+Yattee registers the `yattee://` URL scheme. Any URL you would normally open in a browser can be prefixed with `yattee://` to open it directly in Yattee instead.
+
+### Supported URL formats
+
+| URL pattern | What opens |
+|-------------|-----------|
+| `https://www.youtube.com/watch?v=VIDEO_ID` | Video player |
+| `https://youtu.be/VIDEO_ID` | Video player |
+| `https://www.youtube.com/shorts/VIDEO_ID` | Video player |
+| `https://www.youtube.com/playlist?list=LIST_ID` | Playlist |
+| `https://www.youtube.com/channel/CHANNEL_ID` | Channel page |
+| `https://www.youtube.com/c/CHANNEL_NAME` | Channel page |
+| `https://www.youtube.com/user/USERNAME` | Channel page |
+| `https://www.youtube.com/results?search_query=QUERY` | Search results |
+| Any Invidious instance URL | Resolved to the corresponding content |
+
+### Examples
+
+```
+yattee://www.youtube.com/watch?v=dQw4w9WgXcQ
+yattee://youtu.be/dQw4w9WgXcQ
+yattee://www.youtube.com/channel/UCxxxxxx
+yattee://www.youtube.com/results?search_query=swift+tutorial
+```
+
+<Tip>
+  You can use the `yattee://` scheme in shortcuts, scripts, or any app that supports custom URL schemes to automate video playback.
+</Tip>
+
+## Opening local files
+
+Yattee can also open local video files. On iOS, use the **Files** app to share a video file to Yattee. On macOS, drag a video file onto the Yattee window or use **File → Open**.
+
+Settings files (`.yatteeconf`) are also handled automatically — sharing one opens the settings import dialog.
+
+## Navigation shortcuts (macOS)
+
+On macOS, Yattee registers keyboard shortcuts for quick navigation. Use **⌘K** to open a URL or video directly from the keyboard.

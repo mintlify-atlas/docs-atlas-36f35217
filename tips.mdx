@@ -1,0 +1,62 @@
+---
+title: "Tips & tricks"
+description: "Get the most out of Yattee with these power-user tips."
+---
+
+<AccordionGroup>
+  <Accordion title="Use gestures to seek and control volume (iOS)">
+    In the video player, swipe **left or right** across the screen to seek backward or forward. Swipe **up or down** on the left half of the screen to adjust brightness, and on the right half to adjust volume.
+
+    You can adjust gesture sensitivity in **Settings → Controls → Seek Gesture Sensitivity**.
+  </Accordion>
+
+  <Accordion title="Double-tap to jump forward or backward">
+    Double-tap the **left side** of the player to jump backward, or the **right side** to jump forward. The seek amount is configurable in **Settings → Controls → Button Seek Duration**.
+  </Accordion>
+
+  <Accordion title="Enable Music Mode for background audio">
+    Tap the **music note icon** in the player action buttons to switch to Music Mode. This plays audio only, reducing battery usage. Playback continues when you lock the screen or switch apps.
+
+    Enable the Music Mode action button in **Settings → Controls → Action Buttons**.
+  </Accordion>
+
+  <Accordion title="Pin favorites to your Home screen">
+    Long-press any channel, playlist, or search query and choose **Add to Favorites**. Favorites appear as quick-access tiles on the Home screen so you can jump to them instantly.
+  </Accordion>
+
+  <Accordion title="Use multiple instances for different purposes">
+    Add more than one backend instance in **Settings → Locations**. For example, use an Invidious instance where you're logged in for subscriptions and feed, and a fast Piped instance for anonymous browsing.
+  </Accordion>
+
+  <Accordion title="Export and import settings across devices">
+    Go to **Settings → Export** to export all your settings (instances, accounts, quality profiles, preferences) to a `.yatteeconf` file. Share the file to another device running Yattee and import it to replicate your setup.
+  </Accordion>
+
+  <Accordion title="Get 4K playback with the MPV backend">
+    Create a quality profile with **MPV** as the backend and **4K 60fps** as the resolution in **Settings → Quality**. AVPlayer is limited to 720p streams; only MPV can play 4K content from Invidious and Piped.
+  </Accordion>
+
+  <Accordion title="Set per-network quality profiles (iOS)">
+    On iPhone with cellular, go to **Settings → Quality** to assign separate profiles for Battery+Wi-Fi, Battery+Cellular, Charging+Wi-Fi, and Charging+Cellular. This saves data on cellular while using full quality on Wi-Fi.
+  </Accordion>
+
+  <Accordion title="Customize which action buttons appear below the player">
+    Go to **Settings → Controls → Action Buttons** to choose which buttons (Share, Add to Playlist, Subscribe, Settings, Music Mode, PiP, Fullscreen, etc.) are visible in the player action bar.
+  </Accordion>
+
+  <Accordion title="Set a watched-video threshold for progress tracking">
+    In **Settings → History**, set the **Watched Threshold** percentage. A video is marked as watched only after you've watched that percentage of it. The default is 90%.
+  </Accordion>
+
+  <Accordion title="Customize captions appearance">
+    In **Settings → Player**, scroll to the Captions section to set your preferred language, fallback language, font scale size, and font color. These settings apply to all videos with captions.
+  </Accordion>
+
+  <Accordion title="Use a self-hosted SponsorBlock instance">
+    In **Settings → SponsorBlock**, you can replace the default API URL (`https://sponsor.ajay.app`) with a self-hosted SponsorBlock instance for additional privacy.
+  </Accordion>
+
+  <Accordion title="Open videos from the clipboard or other apps">
+    Use the `yattee://` URL scheme to open any supported YouTube or Invidious URL directly in Yattee. On macOS, you can also drag video files onto the Yattee window to play local content.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,183 @@
+---
+title: "Player settings"
+description: "Customize playback behavior, captions, controls, and the player interface."
+---
+
+Player settings are split across two screens in Yattee: **Settings → Player** for playback and interface options, and **Settings → Controls** for the control bar and seeking configuration.
+
+## Playback
+
+### Player instance (source)
+
+When you have multiple instances configured, you can pin a specific one as the **Source** for video stream resolution. This lets you browse with one instance while fetching streams from another. Set to **Instance of current account** to use whichever instance is currently active.
+
+### Playback toggles
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| **Pause when player is closed** | Pauses playback when the player view is dismissed | Off (tvOS: On) |
+| **Close video and player on end** | Closes the player automatically when a video finishes | Off |
+| **Exit fullscreen on end** | Exits fullscreen when a video finishes (disabled if Close on end is on) | On |
+| **Pause when entering background** | Pauses when the app moves to the background (iOS/tvOS) | Off |
+
+## Info panel
+
+The Info panel shows video metadata below the player.
+
+| Setting | Description |
+|---------|-------------|
+| **Open video description expanded** | Auto-expands the description when a video opens |
+| **Description preview** | Number of lines shown when description is collapsed (0–10; 0 = no preview) |
+| **Related** | Shows or hides the related videos list |
+| **Inspector** | Controls when the Inspector panel is shown: **Always** or **Only for local files and URLs** |
+
+## Captions
+
+| Setting | Options | Default |
+|---------|---------|---------|
+| **Always show captions** | Toggle | Off |
+| **Default language** | Any language code from the built-in list | English (`en`) |
+| **Fallback language** | Used when the default language is unavailable | English (`en`) |
+| **Size** | Small (0.725×), Medium (1.0×), Large (1.5×) | Medium |
+| **Color** | White, Yellow, Red, Orange, Green, Blue | White (`#FFFFFF`) |
+
+<Note>
+Caption size and color changes take effect immediately via the MPV backend. AVPlayer captions use the system accessibility settings.
+</Note>
+
+## Chapters
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| **Show chapters** | Enables the chapter list below the player | On |
+| **Show thumbnails** | Shows chapter thumbnail images (requires Show chapters) | On |
+| **Show thumbnails only when unique** | Hides repeated thumbnails shared across chapters | Off |
+| **Open vertical chapters expanded** | Auto-expands the chapter list on open | On |
+
+## Interface
+
+### Sidebar
+
+Controls visibility of the player sidebar (video info, related, comments):
+
+| Value | Behavior | Platform |
+|-------|----------|----------|
+| **Show sidebar** | Always visible | macOS |
+| **Show sidebar when space permits** | Shown on iPad when width allows | iOS (iPad) |
+| **Hide sidebar** | Never shown | All platforms |
+
+### Interface toggles
+
+| Setting | Description |
+|---------|-------------|
+| **Show keywords** | Shows the video tags/keywords section |
+| **Show comments** | Enables the comments section |
+| **Show scroll to top button in comments** | Adds a scroll-to-top button in the comments list |
+| **Enable Return YouTube Dislike** | Fetches dislike counts from the Return YouTube Dislike API |
+
+## Fullscreen (iOS)
+
+| Setting | Description |
+|---------|-------------|
+| **Enter fullscreen in landscape orientation** | Auto-enters fullscreen when rotating to landscape (iPad only) |
+| **Exit fullscreen on end** | Exits fullscreen when playback ends |
+| **Default orientation** | Preferred landscape rotation: **Landscape left** or **Landscape right** |
+
+## Picture in Picture
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| **Close PiP when starting playing other video** | Stops PiP when a new video starts | Off |
+| **Close PiP when player is opened** | Dismisses PiP when the full player opens | Off |
+| **Close player when starting PiP** | Hides the player when PiP is activated | Off |
+| **Close PiP and open player when application enters foreground** | Brings back the full player when the app resumes (iOS/tvOS) | Off |
+
+---
+
+## Controls settings
+
+Controls settings are in **Settings → Controls**.
+
+### Player controls layout
+
+| Setting | Description |
+|---------|-------------|
+| **Use system controls with AVPlayer** | Replaces Yattee's custom controls with the native system transport bar when using AVPlayer |
+| **Swipe up toggles fullscreen** | Enables swipe-up gesture to enter/exit fullscreen (iOS) |
+| **Seek with horizontal swipe** | Enables horizontal swipe gesture for seeking |
+| **Regular size** | Control bar size in normal (non-fullscreen) mode: Small, Medium, or Large |
+| **Fullscreen size** | Control bar size in fullscreen mode |
+| **Background opacity** | Opacity of the control bar background, from 0% to 100% (default 20%) |
+
+<Warning>
+The Large layout may cause controls to be clipped on smaller iPhone screens.
+</Warning>
+
+### Seek durations
+
+All seek durations are in seconds and can be adjusted with the +/− stepper.
+
+| Setting | Default |
+|---------|---------|
+| **System controls** | 10 s |
+| **Controls button: backwards** | 10 s |
+| **Controls button: forwards** | 10 s |
+| **Gesture: backwards** | 10 s |
+| **Gesture: forwards** | 10 s |
+
+The gesture durations apply to double-tap (iOS), double-click (macOS), or remote arrow buttons (tvOS, Siri Remote 2nd gen+).
+
+### Seek gesture settings
+
+| Setting | Options |
+|---------|---------|
+| **Seek gesture sensitivity** | Highest, High, Normal, Low, Lowest |
+| **Seek gesture speed** | 10%, 25%, 33%, 50%, 66%, 75%, 100% |
+
+### System controls buttons
+
+Configures what the system media remote (lock screen, Control Center, AirPods) does:
+
+| Value | Behavior |
+|-------|----------|
+| **Seek** | Previous/Next buttons seek backward/forward |
+| **Restart/Play next** | Previous restarts the video; Next advances to the next queue item |
+
+### Player control buttons
+
+These buttons appear in the control bar overlay:
+
+| Button | Default |
+|--------|---------|
+| Lock orientation (iOS, not iPad) | On |
+| Settings | Off (On for tvOS) |
+| Close | On |
+| Restart | Off |
+| Play next item | Off |
+| Playback Mode | Off |
+| Music Mode | Off |
+
+### Action buttons
+
+Action buttons appear as a row below the player. Each can be individually enabled or disabled:
+
+| Button | Default |
+|--------|---------|
+| Share | On |
+| Add to Playlist | On |
+| Subscribe/Unsubscribe | Off |
+| Settings | On |
+| Close video | On |
+| Fullscreen | Off |
+| Picture in Picture | Off |
+| Lock orientation (iPhone only) | Off |
+| Restart | Off |
+| Play next item | Off |
+| Music Mode | On |
+| Hide player | Off |
+
+The **Action button labels** picker controls whether buttons show an icon only, text only, or icon and text.
+
+## Import / export settings
+
+Yattee settings (including quality profiles, instances, accounts, and all the preferences above) can be exported and imported via **Settings → Export** (macOS: the **Export** tab in Settings). This is useful for migrating to a new device.

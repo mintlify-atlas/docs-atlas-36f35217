@@ -1,97 +1,50 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Yattee"
+description: "Privacy-oriented video player for iOS, tvOS, and macOS — stream without tracking."
 ---
 
-## Setting up
-
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Get started" icon="rocket" href="/introduction">
+    Learn what Yattee is and how to set it up on your device
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="download" href="/installation">
+    Install via App Store, AltStore, or build from source
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Configure instances" icon="server" href="/configuration/instances">
+    Connect to Invidious, Piped, or PeerTube backends
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Player features" icon="play" href="/features/player">
+    4K playback, PiP, SponsorBlock, chapters, and more
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What is Yattee?
 
-Everything you need to create world-class documentation.
+Yattee is a free, open-source video player for iPhone, iPad, Apple TV, and Mac. Instead of connecting directly to YouTube, it routes requests through privacy-respecting backends — **Invidious**, **Piped**, and **PeerTube** — so your viewing habits stay private.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+<Note>
+  Yattee requires a connection to at least one backend instance. See [Instances](/configuration/instances) to get started.
+</Note>
 
-## Need inspiration?
+## Explore the docs
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<CardGroup cols={2}>
+  <Card title="Core features" icon="star" href="/features/player">
+    Player controls, queue management, history, PiP, and background audio
+  </Card>
+  <Card title="Subscriptions & channels" icon="bell" href="/features/subscriptions">
+    Manage your subscriptions feed without a Google account
+  </Card>
+  <Card title="Quality profiles" icon="sliders" href="/configuration/quality">
+    Configure resolution and backend per network type
+  </Card>
+  <Card title="SponsorBlock" icon="forward-fast" href="/configuration/sponsorblock">
+    Skip sponsors, intros, and outros automatically
+  </Card>
+  <Card title="Open in Yattee" icon="share" href="/integrations/open-in-yattee">
+    Send videos from Safari and other apps directly to Yattee
+  </Card>
+  <Card title="FAQ" icon="circle-question" href="/faq">
+    Common questions and troubleshooting tips
+  </Card>
+</CardGroup>

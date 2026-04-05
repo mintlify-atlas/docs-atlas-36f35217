@@ -1,0 +1,40 @@
+---
+title: "Return YouTube Dislike"
+description: "See estimated dislike counts on videos using the Return YouTube Dislike community API."
+---
+
+[Return YouTube Dislike](https://returnyoutubedislike.com/) is a community project that preserves and estimates YouTube dislike counts after Google removed them from the public API in 2021. Yattee integrates with this API to display dislike counts alongside like counts in the video player.
+
+## Enabling the integration
+
+<Steps>
+  <Step title="Open Settings">
+    Go to **Settings** in Yattee.
+  </Step>
+  <Step title="Navigate to Player">
+    Select **Player** from the settings list.
+  </Step>
+  <Step title="Enable Return YouTube Dislike">
+    Toggle on **Enable Return YouTube Dislike**.
+  </Step>
+</Steps>
+
+Once enabled, dislike counts appear in the video details view alongside the like count.
+
+## How it works
+
+When you open a video, Yattee queries the Return YouTube Dislike API with the video's ID:
+
+```
+https://returnyoutubedislikeapi.com/Votes?videoId=VIDEO_ID
+```
+
+The API returns an estimated dislike count based on archived data and user extension submissions. Yattee displays this count in the video details.
+
+<Info>
+  The dislike count is an estimate — not the exact historical value — since YouTube stopped providing this data. The Return YouTube Dislike project uses statistical extrapolation to approximate real counts.
+</Info>
+
+## Privacy note
+
+Enabling this feature sends the video ID to `returnyoutubedislikeapi.com` when you open a video. No personal information or account data is transmitted. If you prefer to keep all requests local to your chosen backend, leave this setting disabled.

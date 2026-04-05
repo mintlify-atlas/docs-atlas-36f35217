@@ -1,0 +1,89 @@
+---
+title: "Subscriptions & feed"
+description: "Follow channels and keep up with new videos without a Google account."
+---
+
+Yattee lets you subscribe to channels and see their latest uploads in a unified feed — no Google account required. Subscriptions are stored on your device or synced through your Invidious or Piped account, depending on how you have configured your instance.
+
+## How subscriptions work
+
+<AccordionGroup>
+  <Accordion title="Without an account (anonymous)">
+    When you use an anonymous instance, subscriptions are stored locally on your device using Core Data. They are not synced to any server. Your subscription list stays private and is never sent to YouTube or to the backend instance.
+  </Accordion>
+  <Accordion title="With an Invidious account">
+    When you sign in to an Invidious instance, Yattee reads and writes your subscription list from your Invidious account. Subscribing or unsubscribing in Yattee changes your Invidious account's subscription list.
+  </Accordion>
+  <Accordion title="With a Piped account">
+    When you sign in to a Piped instance, subscriptions are stored in your Piped account. Yattee syncs the list when you open the subscriptions view.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  The feed itself (video listings) is always fetched from the configured backend instance and is not cached in your account. Only the subscription list (which channels you follow) is synced when using a signed-in account.
+</Note>
+
+## Subscription feed view
+
+The feed view shows the latest videos from all channels you subscribe to, sorted by upload date.
+
+- Switch between the **Feed** tab and the **Channels** tab using the segmented control at the top (iOS) or the sidebar (tvOS)
+- On iOS, pull down to refresh the feed
+- On macOS, press `R` or click the **Refresh** toolbar button
+- The cache timestamp shows when the feed was last fetched; this can be shown or hidden in settings via **Show cache status**
+
+### Filtering by channel
+
+You can narrow the feed to a single channel without leaving the feed view:
+
+<Tabs>
+  <Tab title="iOS / macOS">
+    The feed shows all channels by default. Use the channel avatar or navigate to a channel page to see only their videos.
+  </Tab>
+  <Tab title="tvOS">
+    Tap the channel list icon in the feed header to open a slide-in sidebar listing all subscribed channels with their unwatched counts. Select a channel to filter the feed. Select **All** to return to the full feed.
+  </Tab>
+</Tabs>
+
+## Unwatched feed badges
+
+When **Show unwatched feed badges** is enabled in **Settings → Browsing**, a badge showing the count of unwatched videos appears on channel avatars throughout the app.
+
+- Badges appear in the channels list and on the feed items
+- The total unwatched count is tracked by `UnwatchedFeedCountModel`
+- Mark individual videos as watched by playing them or using the context menu
+- Use **Mark all as watched** / **Mark all as unwatched** from the toolbar or menu to bulk-update the whole feed
+
+### Keeping active channels at the top
+
+Enable **Keep channels with unwatched content at top** in **Settings → Browsing** to sort subscribed channels so those with unwatched uploads appear first. This setting is on by default.
+
+## Channel view
+
+Tapping a channel name or avatar opens the channel view, which has three tabs:
+
+| Tab | Content |
+|---|---|
+| **Videos** | Latest uploads from the channel |
+| **Playlists** | Public playlists created by the channel |
+| **About** | Channel description and metadata |
+
+Channel descriptions are collapsed to a fixed number of lines by default. Tap to expand, or enable **Expand channel description** in **Settings → Browsing** to always show the full description.
+
+## Subscribing and unsubscribing
+
+<Steps>
+  <Step title="Subscribe from a channel page">
+    Open a channel and tap the **Subscribe** button in the channel header. The button changes to **Unsubscribe** to confirm the subscription is active.
+  </Step>
+  <Step title="Subscribe from a video">
+    Tap the channel name below any video to open the channel page, then subscribe from there.
+  </Step>
+  <Step title="Unsubscribe">
+    Open the channel page and tap **Unsubscribe**, or long-press the channel in the **Channels** tab and choose **Unsubscribe** from the context menu.
+  </Step>
+</Steps>
+
+### Playing unwatched content
+
+From the subscriptions feed toolbar on iOS and macOS, you can tap **Play all unwatched** to add all unwatched feed videos to the queue and begin playback immediately. This button is only active when there are unwatched videos in the feed.

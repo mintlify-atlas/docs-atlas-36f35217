@@ -1,0 +1,97 @@
+---
+title: "Instances"
+description: "Connect Yattee to Invidious, Piped, or PeerTube backends."
+---
+
+Yattee does not connect directly to YouTube. Instead, it routes all requests through a **backend instance** — a self-hosted or publicly-operated server running one of the supported open-source video platforms. Before you can browse or play anything, you need at least one instance configured.
+
+## Backend types
+
+Yattee supports three backend applications. Each has different capabilities:
+
+| Backend | Accounts | Subscriptions | Playlists | Comments | Notes |
+|---------|----------|---------------|-----------|----------|-------|
+| **Invidious** | Yes | Yes | Yes | Yes | YouTube front-end; widest feature coverage |
+| **Piped** | Yes | Yes | Yes | Yes | Lightweight YouTube proxy |
+| **PeerTube** | No | No | No | No | Federated video platform; no Google account needed |
+
+<Info>
+PeerTube instances serve federated, non-YouTube content. Accounts and subscriptions are not supported when using a PeerTube backend.
+</Info>
+
+## Adding an instance from the public directory
+
+Yattee can fetch a curated list of public instances from a remote manifest. This is the fastest way to get started without knowing a specific server URL.
+
+<Steps>
+  <Step title="Open Locations settings">
+    Go to **Settings → Locations**.
+  </Step>
+  <Step title="Set the manifest URL">
+    In the **Locations Manifest** field, enter the URL of an instances manifest. The manifest must return a JSON document with an `instances` array.
+  </Step>
+  <Step title="Choose a country">
+    After the manifest loads, a **Country** picker appears under **Public Locations**. Select the country closest to you to get better latency.
+  </Step>
+  <Step title="Switch to a public instance">
+    Tap **Switch to public locations**. Yattee picks a random instance from that country and sets it as the active location.
+  </Step>
+</Steps>
+
+<Tip>
+If you want a different server in the same country, tap **Switch to other public location**. Yattee will pick a different one from the same region.
+</Tip>
+
+## Adding a custom instance manually
+
+For self-hosted instances or servers not listed in the public directory, add them manually.
+
+<Steps>
+  <Step title="Open Add Location">
+    In **Settings → Locations**, tap **Add Location…** (the + button).
+  </Step>
+  <Step title="Enter a name">
+    Type a friendly name in the **Name** field. This label appears throughout the app.
+  </Step>
+  <Step title="Enter the API address">
+    Type the full URL of the instance in the **Address** field (e.g., `https://invidious.example.com`). Yattee detects the backend type automatically by probing the URL — no app selection is needed.
+  </Step>
+  <Step title="Save">
+    Tap **Save**. If the address is reachable and recognized, the instance is added to your custom locations list.
+  </Step>
+</Steps>
+
+<Warning>
+Yattee validates the address before saving. The Save button remains disabled until the URL resolves to a known backend type (Invidious, Piped, or PeerTube).
+</Warning>
+
+## Switching between instances
+
+Your custom instances appear under **Custom Locations** in **Settings → Locations**. Tap any instance to navigate into its settings and accounts. To make an instance active, select its anonymous account (or a logged-in account) from the account picker.
+
+## Instance-specific settings
+
+Tapping an instance in the list opens its detail screen where you can configure per-instance options:
+
+<AccordionGroup>
+  <Accordion title="Frontend URL">
+    Available for Piped and PeerTube instances. Sets the address of the web front-end associated with this instance. This URL is used when opening a video in the browser from inside Yattee.
+  </Accordion>
+  <Accordion title="Proxy videos">
+    When enabled, video streams are routed through the instance server instead of fetched directly from the origin CDN. Available for backends that support video proxying. Useful for privacy but may reduce performance.
+  </Accordion>
+  <Accordion title="Invidious companion">
+    Invidious only. Enables the Invidious Companion protocol, which can improve stream reliability on certain server configurations.
+  </Accordion>
+  <Accordion title="Experimental: Hide videos without duration">
+    Invidious only. Hides videos that have no duration metadata — this can be used to filter out YouTube Shorts from listings.
+  </Accordion>
+</AccordionGroup>
+
+## Using multiple instances
+
+You can add as many custom instances as you like. Common reasons to have several:
+
+- **Redundancy**: fall back to a second server if your primary instance is down.
+- **Backend variety**: use an Invidious instance for YouTube content and a PeerTube instance for federated video.
+- **Dedicated playback source**: in Player settings you can pin a specific instance for video stream resolution, separate from the instance used for browsing.

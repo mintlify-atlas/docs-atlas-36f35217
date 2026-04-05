@@ -1,0 +1,223 @@
+---
+title: "Video player"
+description: "Powerful video player with custom controls, gestures, and 4K playback."
+---
+
+Yattee includes a full-featured video player built around two selectable backends. You can control playback with on-screen buttons, swipe gestures, or hardware media keys, and extend the experience with Picture in Picture, captions, chapters, and a music mode.
+
+## Playback backends
+
+Yattee supports two backends. The backend is configured per quality profile in **Settings → Quality** — each profile is tied to either MPV or AVPlayer.
+
+<Tabs>
+  <Tab title="MPV (default)">
+    MPV is an open-source media player engine. It is the default backend and the recommended choice for most users.
+
+    - Supports all stream formats, including DASH and HLS
+    - Required for 4K / 60 fps playback
+    - Custom Yattee player controls overlay (seek bar, gestures, chapters)
+    - Exposes network buffering details in the stream inspector
+    - Supports music mode (audio-only playback with the screen off)
+
+    <Tip>
+      Use MPV if you want the highest quality streams, full gesture support, or need to inspect buffering details.
+    </Tip>
+  </Tab>
+  <Tab title="AVPlayer">
+    AVPlayer is Apple's native media framework. It is used as a fallback or when system-level integration is preferred.
+
+    - System controls overlay (standard iOS/tvOS transport bar)
+    - Required for AirPlay when native AirPlay streaming is needed
+    - Limited to formats supported by AVFoundation (HLS and progressive streams)
+    - Maximum resolution depends on device and HLS stream availability
+
+    <Note>
+      Custom Yattee gestures and the stream inspector are disabled when AVPlayer uses system controls. To enable them, turn off **Settings → Player → AVPlayer uses system controls**.
+    </Note>
+  </Tab>
+</Tabs>
+
+| Feature | MPV | AVPlayer |
+|---|---|---|
+| 4K / 2160p | Yes | Depends on HLS |
+| 60 fps streams | Yes | Depends on HLS |
+| DASH streams | Yes | No |
+| Custom gestures | Yes | Optional |
+| Music mode | Yes | No |
+| Network buffering inspector | Yes | No |
+| AirPlay | Via URL | Native |
+
+## Player controls
+
+The controls overlay shows a progress bar, playback buttons, and an elapsed/remaining time display. The layout size adjusts per context.
+
+<AccordionGroup>
+  <Accordion title="Control layout sizes">
+    You can pick a layout size independently for the inline player and fullscreen mode under **Settings → Player → Controls layout**.
+
+    - **Small** — compact buttons; default on iPhone
+    - **Medium** — standard buttons; default on iPad and macOS
+    - **Large** — extra-large touch targets
+    - **TV Regular** — default on Apple TV
+
+    The controls background opacity is also adjustable so the overlay can be more or less transparent over the video.
+  </Accordion>
+  <Accordion title="Optional control buttons">
+    You can enable or disable individual buttons on the controls overlay:
+
+    - **Settings** — opens playback settings (quality, captions, speed)
+    - **Close** — closes the player
+    - **Restart** — jumps back to the beginning
+    - **Advance to next** — skips to the next queue item
+    - **Playback mode** — cycles through queue, shuffle, loop-one, and autoplay-related modes
+    - **Music mode** — toggles audio-only playback
+  </Accordion>
+  <Accordion title="Action buttons (below the player)">
+    A row of action buttons appears below the video. You can configure which buttons are shown in **Settings → Player → Action buttons**:
+
+    - Share, Add to playlist, Subscribe, Settings, Hide, Close, Full screen, Picture in Picture, Lock orientation, Restart, Advance to next item, Music mode
+  </Accordion>
+</AccordionGroup>
+
+## Gestures
+
+Gestures are available when MPV is active or when **AVPlayer uses system controls** is turned off.
+
+| Gesture | Zone | Action |
+|---|---|---|
+| Single tap | Anywhere | Toggle controls visibility |
+| Double tap | Left third | Seek backward |
+| Double tap | Center | Toggle play / pause |
+| Double tap | Right third | Seek forward |
+| Horizontal drag | Anywhere | Scrub timeline |
+| Pinch | Anywhere | Adjust video fill / zoom |
+
+The seek duration for both gesture and button seeks is configurable in **Settings → Player → Controls**. Default seek duration is 10 seconds in each direction.
+
+<Note>
+  Horizontal drag gesture sensitivity and speed are adjustable separately in **Settings → Player → Controls → Seek gesture sensitivity** and **Seek gesture speed**.
+</Note>
+
+## Fullscreen
+
+Tap the fullscreen button in the controls overlay or the action row to enter fullscreen mode.
+
+On iOS, you can configure:
+- **Enter fullscreen in landscape** — automatically enters fullscreen when the device rotates to landscape
+- **Rotate to landscape on enter fullscreen** — rotates the device when you enter fullscreen manually
+- **Lock orientation** — prevents unwanted rotation while browsing
+
+The fullscreen controls layout can be set independently from the inline layout.
+
+## Picture in Picture
+
+Picture in Picture (PiP) floats the video in a resizable overlay while you use other apps.
+
+- Tap the PiP button in the action row to activate
+- Configure related behavior in **Settings → Player**:
+  - **Close PiP on navigation** — closes PiP when you open a new video
+  - **Close PiP on opening player** — closes PiP when you return to the full player
+  - **Close player on opening PiP** — dismisses the full player when PiP starts
+  - **Close PiP and open player on entering foreground** — restores full player when you switch back to Yattee
+
+## Background audio
+
+Yattee continues playing audio when the screen is locked or when you switch to another app. This works with both MPV and AVPlayer.
+
+You can configure the Now Playing controls on the lock screen and Control Center under **Settings → Player → System controls commands**:
+- **Restart and advance to next** — back button restarts the current video, forward button advances the queue
+- **Seek backward and forward** — back and forward buttons seek by the configured duration
+
+## Player queue
+
+Every video you open is added to the queue. You can manage the queue from the queue panel, which is accessible from the player or from the Home screen.
+
+### Playback modes
+
+| Mode | Behavior |
+|---|---|
+| **Queue** | Play through the queue in order |
+| **Queue — shuffled** | Play through the queue in random order |
+| **Loop one** | Repeat the current video indefinitely |
+| **Autoplay next** | After the queue ends, play a related video |
+
+### Adding to the queue
+
+- **Play now** — opens immediately and prepends to the queue
+- **Play next** — inserts the video after the currently playing item
+- **Add to queue** — appends to the end of the queue
+- Tap and hold a video thumbnail to access these options
+
+## Watch history and progress tracking
+
+Yattee tracks every video you play, storing the watched timestamp locally using Core Data. The watch position is preserved so you can resume where you left off.
+
+- History is sorted by watch time (most recent first)
+- The current video is excluded from the history list while playing
+- Unwatched badges appear on subscription feed items when **Show unwatched feed badges** is enabled
+
+## Chapters
+
+When a video includes chapter markers (provided by the backend), a chapters panel appears below the player.
+
+- Chapters are shown with titles and optional thumbnails
+- Tap any chapter to jump to that point in the video
+- Chapter thumbnails can show only when they differ from the previous chapter thumbnail (configurable)
+- The chapters section can be expanded or collapsed by default (**Settings → Player → Expand chapters**)
+
+## Captions and subtitles
+
+Yattee can display captions or subtitles provided by the backend.
+
+<Steps>
+  <Step title="Enable auto-show">
+    Turn on **Settings → Player → Captions → Auto-show captions** to display captions automatically when a video starts.
+  </Step>
+  <Step title="Set a default language">
+    Choose your preferred caption language in **Settings → Player → Captions → Default language**. You can also set a fallback language used when your preferred language is unavailable.
+  </Step>
+  <Step title="Adjust appearance">
+    Set a custom font scale (relative to 1.0) and font color (hex value) in **Settings → Player → Captions**.
+  </Step>
+</Steps>
+
+Default caption settings:
+- Auto-show: off
+- Default language: English
+- Font scale: 1.0 (100%)
+- Font color: white (`#FFFFFF`)
+
+## Music mode
+
+Music mode switches to audio-only playback, allowing the screen to turn off while audio continues.
+
+- Enable from the music mode button in the controls overlay or action row
+- The video layer is hidden; only audio is decoded
+- Useful for podcasts, music streams, or any content you want to listen to in the background
+
+## Related videos
+
+A related videos panel appears below the video details when **Settings → Player → Show related videos** is enabled. Related content is fetched from the active backend instance.
+
+## Comments
+
+A comments section appears below the video when **Settings → Player → Show comments** is enabled. Comments are loaded from the backend and paginated.
+
+- Use the **Scroll to top** button to return to the top of the comment list (can be disabled in settings)
+- Comments can be disabled entirely if you prefer a cleaner player view
+
+## Return YouTube Dislike
+
+Yattee integrates with the [Return YouTube Dislike](https://returnyoutubedislike.com) API to show dislike counts alongside the like count.
+
+- Enable in **Settings → Player → Return YouTube Dislike**
+- Disabled by default
+- When enabled, the dislike count appears in the video details panel
+
+## Stream inspector
+
+The stream inspector displays technical details about the active stream.
+
+- Available when **Settings → Player → Show inspector** is set to **Always** or **Only for local content**
+- Shows codec, resolution, frame rate, and (for MPV) network buffering statistics
+- Useful for diagnosing playback issues or verifying stream quality

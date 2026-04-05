@@ -1,0 +1,81 @@
+---
+title: "Accounts"
+description: "Log in to Invidious or Piped instances to sync subscriptions and playlists."
+---
+
+Yattee works without any account. In anonymous mode it can browse, search, and play videos on any configured instance. Logging in unlocks synchronized subscriptions, watch history, and playlists that are stored on the instance server.
+
+## Anonymous vs. authenticated usage
+
+| Feature | Anonymous | Authenticated |
+|---------|-----------|---------------|
+| Browse & search | Yes | Yes |
+| Play videos | Yes | Yes |
+| Subscriptions | No | Yes |
+| Playlists | No | Yes |
+| Watch history (server-side) | No | Yes |
+
+<Note>
+Accounts are only supported on **Invidious** and **Piped** backends. PeerTube instances do not support account authentication in Yattee.
+</Note>
+
+## Adding an account to an Invidious instance
+
+Invidious uses username and password credentials. Your password is validated against the Invidious API and stored securely in the system keychain.
+
+<Steps>
+  <Step title="Open the instance settings">
+    Go to **Settings → Locations**, then tap the Invidious instance you want to log in to.
+  </Step>
+  <Step title="Add Account">
+    Tap **Add Account…** in the Accounts section.
+  </Step>
+  <Step title="Enter credentials">
+    Fill in your **Username** and **Password** for that Invidious instance. These are the same credentials you use to log in on the Invidious website.
+  </Step>
+  <Step title="Save">
+    Tap **Save**. Yattee validates the credentials against the instance API before saving. The Save button is disabled until validation succeeds.
+  </Step>
+</Steps>
+
+<Warning>
+Yattee validates your username and password in real time as you type. If validation fails, check that the instance URL is correct and that your Invidious account exists on that specific server.
+</Warning>
+
+## Adding an account to a Piped instance
+
+Piped authentication works through a token that Yattee retrieves from the Piped API using your username and password. The flow from the user's perspective is identical to Invidious.
+
+<Steps>
+  <Step title="Open the instance settings">
+    Go to **Settings → Locations**, then tap the Piped instance you want to log in to.
+  </Step>
+  <Step title="Add Account">
+    Tap **Add Account…** in the Accounts section.
+  </Step>
+  <Step title="Enter credentials">
+    Enter your **Username** and **Password** for that Piped instance.
+  </Step>
+  <Step title="Save">
+    Tap **Save**. Yattee fetches a session token from the Piped API and stores it in the keychain. The credentials themselves are not persisted after token retrieval.
+  </Step>
+</Steps>
+
+## Switching between accounts
+
+The **account picker** appears at the top of the app (iOS/macOS) or in the sidebar (tvOS). Tap it to see all configured accounts across all instances and switch between them. Anonymous accounts (one per instance) are always available, even without logging in.
+
+## Account picker display settings
+
+Two display options control how accounts appear in the picker:
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| **Show username** | Displays the username next to the instance name | On (iPad/macOS), Off (iPhone) |
+| **Show anonymous accounts** | Includes the anonymous entry for each instance in the picker | On |
+
+These settings are found in **Settings → Browsing** (or the relevant Browsing section on your platform).
+
+## Removing an account
+
+To remove an account, open **Settings → Locations**, tap the instance, then long-press or swipe the account row and select **Remove**. The account and its stored credentials are deleted from the device.

@@ -1,0 +1,116 @@
+---
+title: "Browsing & home"
+description: "Explore videos, manage your home feed, and navigate Yattee."
+---
+
+The Home screen is the starting point for discovering content. It combines your subscriptions feed, favorites, queue, and popular videos into a single scrollable view. Every visible section can be toggled on or off to match your workflow.
+
+## Home screen sections
+
+The Home screen is composed of independently configurable sections. You can control which sections appear and in what form.
+
+<CardGroup cols={2}>
+  <Card title="Favorites" icon="star">
+    Pinned channels, playlists, searches, and trending lists. Each favorite renders as a horizontal scroll row on the Home screen.
+  </Card>
+  <Card title="Queue" icon="list-ordered">
+    Shows the current playback queue so you can see what is coming up without opening the player.
+  </Card>
+  <Card title="Open actions" icon="folder-open">
+    Quick-access buttons to open a file from Files, paste a URL from the clipboard, or open the URL dialog.
+  </Card>
+  <Card title="History" icon="clock">
+    Recently watched videos, sorted by watch time. Shows up to 10 entries on the Home screen.
+  </Card>
+</CardGroup>
+
+You can toggle each section in **Settings → Browsing** (or via the Home screen settings button on macOS):
+
+| Setting key | Default | Controls |
+|---|---|---|
+| `showFavoritesInHome` | On | Favorites rows |
+| `showQueueInHome` | On | Queue section |
+| `showOpenActionsInHome` | On | Files / Paste / Open buttons |
+
+The **visible sections** setting (`visibleSections`) controls the subscription, popular, and playlists items that appear as favorites or in navigation. The default set includes subscriptions, popular, and playlists.
+
+## Favorites
+
+Favorites let you pin any content source to the Home screen as a scrollable row.
+
+You can add the following item types as favorites:
+
+- **Channel** — shows the latest videos from that channel
+- **Playlist** — shows the videos in a saved or channel playlist
+- **Search** — re-runs a search query and shows results
+- **Trending / Popular** — shows the trending feed for the active instance
+- **Subscriptions feed** — mirrors the full subscriptions feed
+
+<Steps>
+  <Step title="Add a favorite">
+    Open a channel, playlist, or search result, then tap the star (or heart) button in the toolbar or action menu. On iOS, use the menu button in the top-right of the relevant screen.
+  </Step>
+  <Step title="View favorites on Home">
+    Favorites appear as labeled horizontal scroll rows on the Home screen when **Show favorites in Home** is enabled.
+  </Step>
+  <Step title="Remove a favorite">
+    Tap the same star/heart button again to unpin, or long-press the row on the Home screen and choose **Remove from favorites**.
+  </Step>
+</Steps>
+
+## Popular videos
+
+Popular videos come from the active backend instance (Invidious, Piped, or PeerTube). The popular feed is refreshed when you open the section or pull to refresh.
+
+- Available as a standalone section in the sidebar or tab bar
+- Can also be pinned as a Favorites row on the Home screen
+
+## Thumbnail options
+
+Thumbnail appearance is configurable in **Settings → Browsing → Thumbnails**:
+
+| Option | Default | Description |
+|---|---|---|
+| Quality | Highest | Resolution of fetched thumbnails (`highest`, `medium`, `low`) |
+| Rounded corners | On | Applies a corner radius to thumbnail images |
+| Channel name overlay | Off | Shows the channel name over the thumbnail |
+| Duration overlay | On | Shows the video duration in the bottom-right corner of the thumbnail |
+
+## Navigation
+
+Yattee adapts its navigation structure to the platform.
+
+<Tabs>
+  <Tab title="iOS">
+    On iPhone, Yattee uses a tab bar at the bottom of the screen with tabs for Home, Search, Subscriptions, Playlists, and the player mini-bar.
+
+    On iPad, a sidebar replaces the tab bar, giving more space for navigation. You can collapse the sidebar with a swipe or button.
+  </Tab>
+  <Tab title="macOS">
+    Yattee on macOS uses a sidebar on the left side. You can resize it by dragging the divider. The minimum content view width is enforced to keep the layout usable.
+  </Tab>
+  <Tab title="tvOS">
+    On Apple TV, the top navigation bar contains tabs. Within the Subscriptions section, a side panel lists channels and lets you filter the feed by channel.
+  </Tab>
+</Tabs>
+
+You can choose which section Yattee opens at launch in **Settings → Browsing → Startup section**. Options include Home, Search, Subscriptions, Playlists, and Popular.
+
+## Local file playback (iOS)
+
+On iPhone and iPad, you can play video files stored locally on your device or in iCloud Drive.
+
+<Steps>
+  <Step title="Open from Home">
+    Tap the **Files** button on the Home screen (requires **Show open actions in home** to be enabled) to open the system file picker.
+  </Step>
+  <Step title="Select a file">
+    Browse to any video file in Files, iCloud Drive, or a connected storage location and tap to open it in Yattee.
+  </Step>
+</Steps>
+
+Supported file types include any format that the active backend (MPV or AVPlayer) can decode. MPV supports a broad range of containers and codecs.
+
+<Tip>
+  You can also paste a local file URL directly using the **Paste** button on the Home screen if you have a file URL copied to the clipboard.
+</Tip>

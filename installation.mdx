@@ -1,0 +1,129 @@
+---
+title: "Installation"
+description: "Install Yattee on your iPhone, iPad, Apple TV, or Mac."
+---
+
+Yattee runs natively on iOS, tvOS, and macOS. No Google account is required — you connect to open-source backends instead.
+
+## Supported platforms
+
+| Platform | Minimum version |
+|----------|----------------|
+| iOS / iPadOS | 15.0 |
+| tvOS | 15.0 |
+| macOS | 12.0 (Monterey) |
+
+<Note>
+  Yattee is not currently available on the App Store. It is distributed via AltStore, TestFlight (beta), and direct IPA/DMG downloads from GitHub Releases.
+</Note>
+
+## Installation methods
+
+<Tabs>
+  <Tab title="iOS / iPadOS">
+    ### AltStore (recommended)
+
+    AltStore lets you install IPA files on a non-jailbroken iPhone or iPad by re-signing them with your Apple ID. Apps installed this way need to be refreshed every 7 days unless you have an Apple Developer account.
+
+    <Steps>
+      <Step title="Install AltStore on your device">
+        Download and install AltStore from [altstore.io](https://altstore.io). Follow their setup guide for your platform (Windows or macOS).
+      </Step>
+      <Step title="Download the Yattee IPA">
+        Go to the [Yattee GitHub Releases page](https://github.com/yattee/yattee/releases/latest) and download the latest `Yattee-*.ipa` file.
+      </Step>
+      <Step title="Install via AltStore">
+        Open AltStore on your device, tap **My Apps**, then tap **+** in the top-left corner and select the downloaded IPA file. AltStore will sign and install Yattee.
+      </Step>
+      <Step title="Trust the app">
+        Go to **Settings → General → VPN & Device Management** and trust the developer certificate associated with your Apple ID.
+      </Step>
+    </Steps>
+
+    <Tip>
+      To avoid the 7-day refresh limit, add the Yattee AltStore source so AltStore can refresh the app automatically in the background.
+    </Tip>
+
+    ### Direct IPA install
+
+    If you have a paid Apple Developer account or another IPA installer (Sideloadly, AltServer), you can sideload the IPA directly:
+
+    1. Download the latest IPA from [GitHub Releases](https://github.com/yattee/yattee/releases/latest).
+    2. Use your preferred tool (Sideloadly, AltServer, or Xcode Devices) to install it on your device.
+
+    ### TestFlight (beta)
+
+    Beta builds of Yattee are distributed via TestFlight. Beta builds receive the latest fixes and features before stable releases.
+
+    1. Make sure you have the TestFlight app installed from the App Store.
+    2. Accept a TestFlight invitation link shared by the Yattee maintainer.
+    3. Install the build from the TestFlight app.
+
+    <Warning>
+      Beta builds may contain unfinished features or bugs. Use a stable IPA release for day-to-day use.
+    </Warning>
+  </Tab>
+  <Tab title="tvOS">
+    Yattee for Apple TV is distributed via TestFlight. Direct IPA sideloading is not supported on tvOS without a paid Apple Developer account.
+
+    ### TestFlight (recommended)
+
+    <Steps>
+      <Step title="Install TestFlight on your Apple TV">
+        Open the App Store on your Apple TV, search for **TestFlight**, and install it.
+      </Step>
+      <Step title="Accept the beta invitation">
+        Open a TestFlight invitation link shared by the Yattee maintainer on your iPhone or iPad (linked to the same Apple ID as your Apple TV), then select your Apple TV as the install target.
+      </Step>
+      <Step title="Install from TestFlight">
+        Open TestFlight on your Apple TV and install the Yattee build listed there.
+      </Step>
+    </Steps>
+
+    ### Build and deploy (Developer account)
+
+    If you have a paid Apple Developer account, you can build and deploy Yattee directly to your Apple TV from Xcode. See [Building from source](/building) for instructions.
+  </Tab>
+  <Tab title="macOS">
+    ### Direct download (DMG / APP)
+
+    <Steps>
+      <Step title="Download the macOS build">
+        Go to the [Yattee GitHub Releases page](https://github.com/yattee/yattee/releases/latest) and download the latest macOS release (a `.dmg` or `.zip` containing `Yattee.app`).
+      </Step>
+      <Step title="Open the app">
+        Open the DMG, drag Yattee to your **Applications** folder, then launch it.
+      </Step>
+      <Step title="Allow the app if prompted">
+        If macOS shows a Gatekeeper warning, go to **System Settings → Privacy & Security** and click **Open Anyway** next to the Yattee entry.
+      </Step>
+    </Steps>
+
+    <Note>
+      The macOS app is notarized by Apple for Developer ID distribution, so it passes Gatekeeper checks on macOS 12 and later.
+    </Note>
+
+    ### TestFlight (beta)
+
+    Beta macOS builds are available via TestFlight:
+
+    1. Install TestFlight from the Mac App Store.
+    2. Accept a TestFlight invitation link from the Yattee maintainer.
+    3. Install the build from the TestFlight app.
+  </Tab>
+</Tabs>
+
+## After installing
+
+<Steps>
+  <Step title="Add a backend instance">
+    Go to **Settings → Locations** and add an Invidious, Piped, or PeerTube instance URL. You can pick a public instance from the built-in directory if you don't have your own.
+  </Step>
+  <Step title="Start watching">
+    Browse Popular videos, search, subscribe to channels, and build playlists — all without a Google account.
+  </Step>
+</Steps>
+
+<Tip>
+  You can add multiple instances and switch between them at any time from **Settings → Locations**.
+</Tip>

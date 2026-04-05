@@ -1,0 +1,75 @@
+---
+title: "Introduction"
+description: "Welcome to Yattee — a privacy-oriented video player for iOS, tvOS, and macOS."
+---
+
+Yattee lets you watch videos from YouTube-compatible sources without tracking, ads, or data collection. It connects to open-source backends — Invidious, Piped, and PeerTube — so your viewing activity never reaches YouTube's servers.
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install Yattee on your iPhone, Apple TV, or Mac in minutes
+  </Card>
+  <Card title="Set up an instance" icon="server" href="/configuration/instances">
+    Connect to a public or self-hosted Invidious, Piped, or PeerTube instance
+  </Card>
+  <Card title="Player features" icon="play" href="/features/player">
+    Explore the powerful video player with 4K, PiP, chapters, and more
+  </Card>
+  <Card title="SponsorBlock" icon="forward" href="/configuration/sponsorblock">
+    Automatically skip sponsored segments, intros, and outros
+  </Card>
+</CardGroup>
+
+## Why Yattee?
+
+Most video apps send detailed watch history and usage data back to their services. Yattee routes all requests through self-hosted or community-operated backends, keeping your watch history and preferences on your device.
+
+<CardGroup cols={3}>
+  <Card title="No tracking" icon="eye-slash">
+    Requests go through Invidious or Piped — not YouTube
+  </Card>
+  <Card title="No ads" icon="ban">
+    Backend APIs strip ads by design
+  </Card>
+  <Card title="Open source" icon="code">
+    AGPL v3 licensed — inspect and build it yourself
+  </Card>
+</CardGroup>
+
+## Supported platforms
+
+Yattee runs natively on all Apple platforms:
+
+| Platform | Minimum version |
+|----------|----------------|
+| iOS / iPadOS | 15.0 |
+| tvOS | 15.0 |
+| macOS | 12.0 (Monterey) |
+
+## Video backends
+
+Yattee supports three open-source backends. You can add multiple instances and switch between them at any time.
+
+| Backend | Description |
+|---------|-------------|
+| **Invidious** | Alternative YouTube front-end; supports accounts and subscriptions |
+| **Piped** | Privacy-respecting YouTube proxy; fast global CDN |
+| **PeerTube** | Decentralized video hosting; browse community instances |
+
+## Quick start
+
+<Steps>
+  <Step title="Install Yattee">
+    Download from the [App Store or AltStore](/installation), or [build from source](/building).
+  </Step>
+  <Step title="Add an instance">
+    Go to **Settings → Locations** and add an Invidious, Piped, or PeerTube instance URL. You can also pick a public instance from the built-in directory.
+  </Step>
+  <Step title="Start watching">
+    Browse Popular videos, search for content, subscribe to channels, and build playlists — all without a Google account.
+  </Step>
+</Steps>
+
+<Tip>
+  You can add multiple instances and assign different quality profiles to each one for fine-grained control over playback.
+</Tip>

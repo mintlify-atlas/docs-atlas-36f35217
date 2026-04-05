@@ -1,0 +1,123 @@
+---
+title: "Quality profiles"
+description: "Configure video resolution and playback backend for different network conditions."
+---
+
+A **quality profile** bundles a playback backend, a target resolution, and an ordered list of preferred stream formats into a single named preset. Yattee uses profiles to pick the best available stream for a video. On iOS you can assign different profiles to different network/power states so quality adjusts automatically.
+
+## Playback backends
+
+Each profile is tied to one of two backends:
+
+<CardGroup cols={2}>
+  <Card title="MPV" icon="play">
+    Full-featured media player. Supports all resolutions up to 4K 60fps and all stream formats (AVC1, WebM, MP4, AV1, HLS, Stream). Recommended for most use cases.
+  </Card>
+  <Card title="AVPlayer" icon="apple">
+    Apple's system player. Limited to resolutions up to 720p 30fps, and only supports **Stream** and **HLS** formats. Useful for AirPlay or when system media controls are needed.
+  </Card>
+</CardGroup>
+
+<Note>
+When AVPlayer is selected as the backend, resolutions above 720p and non-streamable formats are automatically disabled in the profile form.
+</Note>
+
+## Available resolutions
+
+| Resolution | Label | Notes |
+|------------|-------|-------|
+| `sd144p30` | 144p | — |
+| `sd240p30` | 240p | — |
+| `sd360p30` | 360p | — |
+| `sd480p30` | 480p | — |
+| `hd720p30` | 720p ᴴᴰ | Max resolution for AVPlayer |
+| `hd720p60` | 720p60 ᴴᴰ | — |
+| `hd1080p30` | 1080p ᴴᴰ | — |
+| `hd1080p60` | 1080p60 ᴴᴰ | — |
+| `hd1440p30` | 1440p ᴴᴰ | — |
+| `hd1440p60` | 1440p60 ᴴᴰ | — |
+| `hd2160p30` | 2160p ⁴ᴷ | — |
+| `hd2160p60` | 2160p60 ⁴ᴷ | MPV only |
+
+Yattee attempts to match the closest available stream to the selected resolution. Exact results depend on what the instance provides for each video.
+
+## Stream formats
+
+| Format | Description |
+|--------|-------------|
+| **HLS** | Adaptive HTTP Live Streaming. Resolution setting does not apply; the stream adapts automatically. |
+| **Stream** | Direct progressive video stream. Compatible with both MPV and AVPlayer. |
+| **AVC1** | H.264 encoded MP4 container. MPV only. |
+| **MP4** | MP4 container (non-AVC1). MPV only. |
+| **WebM** | WebM container (typically VP9 or AV1). MPV only. |
+| **AV1** | AV1 codec. MPV only. |
+
+Formats can be reordered within a profile. Yattee evaluates them in the specified order and picks the first match.
+
+## Creating a quality profile
+
+<Steps>
+  <Step title="Open Quality settings">
+    Go to **Settings → Quality**.
+  </Step>
+  <Step title="Add a profile">
+    Tap **Add profile…** to open the profile form.
+  </Step>
+  <Step title="Set a name (optional)">
+    Enter a name in the **Name** field. If left blank, the profile is auto-described as `Backend - Resolution - Formats`.
+  </Step>
+  <Step title="Choose a backend">
+    Select **MPV** or **AVPlayer** from the Backend picker.
+  </Step>
+  <Step title="Choose a resolution">
+    Select the maximum resolution you want from the Resolution picker.
+  </Step>
+  <Step title="Select and order formats">
+    Toggle the formats you want to allow. Drag rows to reorder them — formats higher in the list are preferred over lower ones.
+  </Step>
+  <Step title="Save">
+    Tap **Save**. The profile appears in the Profiles list.
+  </Step>
+</Steps>
+
+## Per-network profiles (iOS)
+
+On iPhone and iPad, Yattee automatically switches to the appropriate profile based on battery and network state:
+
+<Tabs>
+  <Tab title="iPhone (with cellular)">
+    | State | Setting | Default profile |
+    |-------|---------|----------------|
+    | Battery + Wi-Fi | `batteryNonCellularProfile` | 720p60 MPV |
+    | Battery + Cellular | `batteryCellularProfile` | 360p MPV |
+    | Charging + Wi-Fi | `chargingNonCellularProfile` | 1080p60 MPV |
+    | Charging + Cellular | `chargingCellularProfile` | 720p MPV |
+  </Tab>
+  <Tab title="iPad (with cellular)">
+    | State | Setting | Default profile |
+    |-------|---------|----------------|
+    | Battery + Wi-Fi | `batteryNonCellularProfile` | 720p60 MPV |
+    | Battery + Cellular | `batteryCellularProfile` | 720p MPV |
+    | Charging + Wi-Fi | `chargingNonCellularProfile` | 1080p60 MPV |
+    | Charging + Cellular | `chargingCellularProfile` | 1080p MPV |
+  </Tab>
+  <Tab title="iPad / iPhone (Wi-Fi only)">
+    Devices without cellular show only **Battery** and **Charging** pickers (no cellular variant).
+  </Tab>
+</Tabs>
+
+<Info>
+You can also switch profiles manually during playback from the playback settings controls without changing the automatic assignment.
+</Info>
+
+## tvOS
+
+tvOS shows a single **Default Profile** selector. The default is **1080p60 MPV**. You can switch profiles during playback from the playback settings controls, or tap a profile in the list to set it as the default for all states.
+
+## macOS
+
+Mac devices show a single **Default** profile picker. The default profile is **1080p60 MPV** for all states.
+
+## Force AVPlayer for live streams
+
+The toggle **Always use AVPlayer for live videos** overrides the active quality profile for live streams and forces them to use AVPlayer regardless of which profile is selected. This is enabled by default.

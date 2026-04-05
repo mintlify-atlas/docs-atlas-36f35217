@@ -1,0 +1,143 @@
+---
+title: "Building from source"
+description: "Build Yattee yourself using Xcode."
+---
+
+Building Yattee from source requires a Mac. The project targets iOS 15+, tvOS 15+, and macOS 12+.
+
+## Prerequisites
+
+| Requirement | Version |
+|-------------|---------|
+| macOS | 12.0 (Monterey) or later |
+| Xcode | Latest stable release recommended |
+| Swift | 5 |
+| Ruby | Any version compatible with Bundler (for Fastlane) |
+
+<Note>
+  Xcode is available from the Mac App Store. You do not need a paid Apple Developer account to build and run Yattee on a simulator, but you do need one to install on a physical device or submit to TestFlight.
+</Note>
+
+## Build steps
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/yattee/yattee.git
+    cd yattee
+    ```
+  </Step>
+
+  <Step title="Configure your development team">
+    Copy the template configuration file and fill in your Team ID:
+
+    ```bash
+    cp Xcode-config/DEVELOPMENT_TEAM.template.xcconfig Xcode-config/DEVELOPMENT_TEAM.xcconfig
+    ```
+
+    Open `Xcode-config/DEVELOPMENT_TEAM.xcconfig` in a text editor and replace the placeholder with your actual Team ID:
+
+    ```text
+    DEVELOPMENT_TEAM = YOUR_TEAM_ID
+    ```
+
+    You can find your Team ID in your [Apple Developer account](https://developer.apple.com/account/#/membership) under **Membership**.
+
+    <Warning>
+      Do not commit `DEVELOPMENT_TEAM.xcconfig` to source control — it is listed in `.gitignore` for this reason.
+    </Warning>
+  </Step>
+
+  <Step title="Install Ruby dependencies (optional, for Fastlane)">
+    If you want to use Fastlane for building and distribution tasks, install the Ruby gems defined in the `Gemfile`:
+
+    ```bash
+    bundle install
+    ```
+
+    This installs `fastlane` and its plugins. You can skip this step if you only want to build from Xcode directly.
+  </Step>
+
+  <Step title="Open the project in Xcode">
+    ```bash
+    open Yattee.xcodeproj
+    ```
+
+    Xcode will resolve Swift Package Manager dependencies automatically on first open. Wait for the package resolution to complete before building.
+  </Step>
+
+  <Step title="Select a scheme and destination">
+    Use the scheme selector in the Xcode toolbar to choose the target platform:
+
+    | Scheme | Target |
+    |--------|--------|
+    | `Yattee (iOS)` | iPhone or iPad simulator / device |
+    | `Yattee (tvOS)` | Apple TV simulator / device |
+    | `Yattee (macOS)` | Mac (Designed for Mac) |
+
+    Select a compatible simulator or connected device from the destination picker next to the scheme selector.
+  </Step>
+
+  <Step title="Configure signing">
+    In Xcode, select the **Yattee** project in the Project Navigator, then for each target:
+
+    1. Click the target name (e.g., **Yattee (iOS)**).
+    2. Go to the **Signing & Capabilities** tab.
+    3. Ensure **Automatically manage signing** is checked.
+    4. Select your personal or organisation team from the **Team** dropdown.
+
+    The `Xcode-config/DEVELOPMENT_TEAM.xcconfig` file you configured in step 2 provides the team ID automatically, so the dropdown should already be populated.
+  </Step>
+
+  <Step title="Build and run">
+    Press **⌘R** (or click the **Run** button) to build and launch Yattee on the selected simulator or device.
+
+    To build without running:
+
+    ```bash
+    xcodebuild -project Yattee.xcodeproj -scheme "Yattee (iOS)" -destination "platform=iOS Simulator,name=iPhone 16" build
+    ```
+
+    Replace the scheme and destination as needed for tvOS or macOS targets.
+  </Step>
+</Steps>
+
+## Running tests
+
+Yattee uses Xcode's built-in test infrastructure. Run the test suite with **⌘U** in Xcode, or from the command line:
+
+```bash
+xcodebuild test \
+  -project Yattee.xcodeproj \
+  -scheme "Yattee (iOS)" \
+  -destination "platform=iOS Simulator,name=iPhone 16"
+```
+
+## Using Fastlane
+
+Fastlane lanes automate building and uploading beta builds to TestFlight. Available lanes after `bundle install`:
+
+| Command | Description |
+|---------|-------------|
+| `bundle exec fastlane ios beta` | Build iOS and upload to TestFlight |
+| `bundle exec fastlane tvos beta` | Build tvOS and upload to TestFlight |
+| `bundle exec fastlane mac beta` | Build macOS and upload to TestFlight |
+| `bundle exec fastlane mac build_and_notarize` | Build macOS for Developer ID distribution and notarize |
+
+<Note>
+  The Fastlane configuration reads App Store Connect credentials and team details from environment variables (see `fastlane/.env.sample`). You need a paid Apple Developer account and configured API keys to use these lanes.
+</Note>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Package resolution fails">
+    Go to **File → Packages → Reset Package Caches** in Xcode, then try building again.
+  </Accordion>
+  <Accordion title="Signing errors">
+    Make sure `Xcode-config/DEVELOPMENT_TEAM.xcconfig` exists and contains a valid Team ID. If Xcode shows a "No account" error, sign in to your Apple ID under **Xcode → Settings → Accounts**.
+  </Accordion>
+  <Accordion title="Build fails on macOS target">
+    The macOS target requires macOS 12.0 or later as the build host as well as the deployment target. Update macOS if you are on an older version.
+  </Accordion>
+</AccordionGroup>

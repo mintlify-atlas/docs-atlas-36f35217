@@ -1,0 +1,105 @@
+---
+title: "Playlists"
+description: "Create and manage video playlists directly in Yattee."
+---
+
+Yattee supports both user-created playlists (stored in your Invidious or Piped account) and channel playlists (public playlists published by a channel). You can view, play, shuffle, and manage playlists from the dedicated Playlists tab.
+
+<Note>
+  Creating and editing playlists requires a signed-in account. Viewing channel playlists is available without an account.
+</Note>
+
+## Viewing playlists
+
+The **Playlists** tab shows all playlists available for your current account. Tap a playlist title to view its videos.
+
+- Switch between your playlists using the playlist picker at the top of the screen
+- On iOS, tap the title bar to open the playlists menu and select a different playlist
+- On tvOS, use the playlist selector button in the header
+- Videos are displayed in a grid or list depending on your listing style preference
+
+### Cache and refresh
+
+Playlist data is cached locally to reduce load times. The cache timestamp appears when **Show cache status** is enabled in settings. Pull to refresh on iOS, or press `R` on macOS to force a reload.
+
+## Creating a playlist
+
+<Steps>
+  <Step title="Open the new playlist form">
+    Tap **New Playlist** in the playlist menu (iOS: tap the title bar and choose **New Playlist**; tvOS: tap the **New Playlist** button in the header).
+  </Step>
+  <Step title="Enter a name">
+    Type a name for the playlist. The **Save** button becomes active once the name field is non-empty.
+  </Step>
+  <Step title="Set visibility (Invidious)">
+    If your backend supports playlist visibility, choose **Public** or **Private** using the segmented control. Piped and some Invidious configurations may not expose this option.
+  </Step>
+  <Step title="Save">
+    Tap **Save**. Yattee creates the playlist via the backend API and selects it automatically.
+  </Step>
+</Steps>
+
+## Editing a playlist
+
+To rename a playlist or change its visibility:
+
+1. Open the playlist you want to edit.
+2. Tap **Edit Playlist** from the playlist menu (iOS) or the header button (tvOS/macOS).
+3. Update the name or visibility, then tap **Save**.
+
+<Warning>
+  Editing is only available if your backend supports editable user playlists. Playlists from backends without edit support show the name field as read-only.
+</Warning>
+
+## Deleting a playlist
+
+Open the **Edit Playlist** form and tap **Delete** at the bottom. A confirmation alert appears before the playlist is permanently removed. Deletion cannot be undone.
+
+## Adding videos to a playlist
+
+You can add any video to a playlist from anywhere in the app.
+
+<Steps>
+  <Step title="Long-press a video thumbnail">
+    Press and hold any video thumbnail to open the context menu.
+  </Step>
+  <Step title="Tap 'Add to Playlist'">
+    Select **Add to Playlist** from the context menu. A sheet appears listing your playlists.
+  </Step>
+  <Step title="Choose a playlist">
+    Tap the target playlist. Yattee sends the add request to the backend and the video appears in the playlist.
+  </Step>
+</Steps>
+
+Alternatively, use the **Add to playlist** action button in the player's action row while a video is playing.
+
+## Removing videos from a playlist
+
+<Steps>
+  <Step title="Open the playlist">
+    Navigate to the playlist containing the video you want to remove.
+  </Step>
+  <Step title="Long-press the video">
+    Press and hold the video thumbnail in the playlist view to open the context menu.
+  </Step>
+  <Step title="Remove">
+    Tap **Remove from Playlist**. The video is removed from the playlist via the backend API.
+  </Step>
+</Steps>
+
+## Playing a playlist
+
+From the playlist menu or header, you have two playback options:
+
+- **Play** — adds all playlist videos to the queue in order and starts from the first video
+- **Shuffle** — adds all videos to the queue in a random order and starts playback
+
+You can also pin a playlist to the Home screen as a Favorites row so its videos appear in a horizontal scroll strip without opening the Playlists tab.
+
+## Channel playlists
+
+Channel playlists are public playlists created by a channel on YouTube (as exposed by the backend). They appear in the **Playlists** tab of the channel view and can be opened as read-only playlists.
+
+- Channel playlists use the channel playlist endpoint when available
+- Playlist data is cached using `ChannelPlaylistsCacheModel`
+- You cannot add videos to or remove videos from a channel playlist; those actions are only available for your own user playlists

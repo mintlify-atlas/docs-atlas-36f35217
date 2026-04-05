@@ -1,0 +1,81 @@
+{
+  "projectType": "saas",
+  "projectName": "Yattee",
+  "projectDescription": "A privacy-oriented, open-source video player for iOS, tvOS, and macOS that streams content via Invidious, Piped, and PeerTube backends — without tracking or ads.",
+  "theme": "almond",
+  "primaryColor": "#E63946",
+  "lightColor": "#FFF5F5",
+  "darkColor": "#1A0A0A",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "building"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/player",
+              "features/browsing",
+              "features/subscriptions",
+              "features/playlists",
+              "features/search"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/instances",
+              "configuration/accounts",
+              "configuration/quality",
+              "configuration/player-settings",
+              "configuration/sponsorblock"
+            ]
+          },
+          {
+            "group": "Integrations & Tips",
+            "pages": [
+              "integrations/open-in-yattee",
+              "integrations/return-youtube-dislike",
+              "tips",
+              "faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Privacy-first video playback via Invidious, Piped, and PeerTube backends",
+    "Native SwiftUI interface for iOS, tvOS, and macOS",
+    "MPV and AVPlayer playback backends with 4K support",
+    "SponsorBlock integration with configurable skip categories",
+    "Picture in Picture and background audio playback",
+    "Player queue, history, and watch progress tracking",
+    "Subscriptions feed and channel management",
+    "Playlists creation and management",
+    "Quality profiles with per-network (Wi-Fi/Cellular) settings",
+    "Captions support with custom font size and color",
+    "Import/export settings across devices",
+    "Return YouTube Dislike integration"
+  ],
+  "publicApiSurface": [
+    "yattee:// URL scheme for opening videos, channels, playlists, and searches",
+    "Share Extension (Open in Yattee) for iOS and macOS",
+    "Settings import/export via .yatteeconf file format",
+    "Invidious API integration (search, trending, subscriptions, feed)",
+    "Piped API integration (search, trending, subscriptions, feed)",
+    "PeerTube API integration (video browsing)",
+    "SponsorBlock API integration (segment skipping)",
+    "ReturnYouTubeDislike API integration (dislike counts)",
+    "Quality profiles (MPV backend: 360p–4K 60fps; AVPlayer: HLS/stream)",
+    "Instance manifest URL for public instance discovery"
+  ]
+}

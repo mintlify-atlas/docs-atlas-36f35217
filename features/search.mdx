@@ -1,0 +1,110 @@
+---
+title: "Search"
+description: "Search for videos, channels, and playlists across your configured backends."
+---
+
+The Search tab lets you find videos, channels, and playlists from your configured backend instances. Results update as you type, and you can narrow them with sort and filter options. Recent searches are saved so you can quickly revisit previous queries.
+
+## Basic search
+
+Type a query into the search field to start searching. Results are fetched from the currently active instance.
+
+- Results appear in a scrollable list or grid (toggle with the listing style buttons)
+- Scroll to the bottom of the results to load the next page automatically
+- Tap any result to open the video, channel, or playlist
+- Change the active instance at any time; the search re-runs against the new instance
+
+## Search suggestions
+
+When your backend supports it, Yattee shows query suggestions as you type, before you submit the search.
+
+- Suggestions appear in a drop-down list below the search field (iOS/macOS) or as search completions (tvOS)
+- Suggestions are fetched live as you type
+- Tap a suggestion to apply it and run the search immediately
+- Disable suggestions in **Settings → Browsing → Show search suggestions**
+
+<Note>
+  Search suggestions are only available for Invidious and Piped backends that expose a suggestions endpoint. PeerTube instances do not support this feature.
+</Note>
+
+## Search filters
+
+Filters let you narrow results by sort order, upload date, and duration. Filter options are available when the active backend supports search filtering (Invidious and Piped support filters; PeerTube does not).
+
+<AccordionGroup>
+  <Accordion title="Sort order">
+    Controls how results are ranked:
+
+    | Value | Description |
+    |---|---|
+    | **Relevance** (default) | Best match to the query |
+    | **Upload date** | Most recently uploaded first |
+    | **View count** | Most viewed first |
+    | **Rating** | Highest rated first |
+  </Accordion>
+  <Accordion title="Duration">
+    Filters results by video length:
+
+    | Value | Description |
+    |---|---|
+    | **Any** (default) | No duration filter |
+    | **Short** | Under 4 minutes |
+    | **Medium** | 4–20 minutes |
+    | **Long** | Over 20 minutes |
+  </Accordion>
+  <Accordion title="Upload date">
+    Filters results by how recently they were uploaded:
+
+    | Value | Description |
+    |---|---|
+    | **Any** (default) | No date filter |
+    | **Hour** | Uploaded in the last hour |
+    | **Today** | Uploaded today |
+    | **Week** | Uploaded this week |
+    | **Month** | Uploaded this month |
+    | **Year** | Uploaded this year |
+  </Accordion>
+</AccordionGroup>
+
+### Accessing filters
+
+<Tabs>
+  <Tab title="iOS">
+    Tap the menu button (chevron icon) in the top-right corner of the search screen. The menu contains pickers for sort order, duration, and upload date.
+  </Tab>
+  <Tab title="macOS">
+    The toolbar above the results includes a **Sort** picker and a **Filter** menu with duration and upload date options. Active filters are highlighted in the accent color.
+  </Tab>
+  <Tab title="tvOS">
+    Filter controls appear as buttons in a horizontal row at the top of the results. Tap each button to cycle through the available options, or long-press to open a context menu with all values listed.
+  </Tab>
+</Tabs>
+
+When filters are active and no results are found, a **Reset search filters** button appears in the results area to clear all filters in one tap.
+
+## Saving a search as a favorite
+
+You can pin a search query (including its active filters) to the Home screen as a Favorites row. Tap the star / favorite button in the search toolbar. Each saved search stores the query text, sort order, duration, and date filters so the same filtered results appear when you revisit it.
+
+## Recent searches
+
+When **Save recents** is enabled, the search screen shows your recent queries, channels, and playlists before you type anything.
+
+### Recents list contents
+
+Recent items are stored in `recentlyOpened` and can be any of these types:
+
+| Type | Icon | Tapping opens |
+|---|---|---|
+| Query | Magnifying glass | Re-runs the search query |
+| Channel | Letter avatar | Opens the channel videos view |
+| Playlist | List icon | Opens the channel playlist view |
+
+### Managing recents
+
+- **Remove a single item** — long-press the item and tap **Remove**
+- **Clear all recents** — tap **Clear Search History…** at the bottom of the recents list; a confirmation alert appears before the list is cleared
+
+<Note>
+  The recents list is only shown in the tab-bar navigation style when the search field is empty. It is not shown on macOS or when using sidebar navigation.
+</Note>
